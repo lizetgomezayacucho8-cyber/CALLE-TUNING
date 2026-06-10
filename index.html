@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Calle Tuning Dashboard
+</title>
+
+<!-- CSS -->
+
+<link
+rel="stylesheet"
+href="styles.css">
+
+<!-- FONT AWESOME -->
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!-- BACKGROUND -->
+<!-- ====================================== -->
+
+<div class="bg-red"></div>
+<div class="bg-glow"></div>
+
+<!-- ====================================== -->
+<!-- SIDEBAR -->
+<!-- ====================================== -->
+
+<aside class="sidebar">
+
+<div class="sidebar-top">
+
+<img
+src="logo.png"
+alt="Logo Calle Tuning"
+class="logo">
+
+<h2>
+Calle Tuning
+</h2>
+
+<p>
+Publicidad · Viniles · Cascos
+</p>
+
+</div>
+
+<!-- MENU -->
+
+<nav class="menu">
+
+<button
+class="menu-btn active"
+id="btnDashboard">
+
+<i class="fas fa-chart-pie"></i>
+
+<span>
+Dashboard
+</span>
+
+</button>
+
+<button
+class="menu-btn"
+id="btnCalendario">
+
+<i class="fas fa-calendar"></i>
+
+<span>
+Calendario
+</span>
+
+</button>
+
+<button
+class="menu-btn"
+id="btnMarketing">
+
+<i class="fas fa-bullhorn"></i>
+
+<span>
+Marketing
+</span>
+
+</button>
+
+<button
+class="menu-btn"
+id="btnProductos">
+
+<i class="fas fa-box"></i>
+
+<span>
+Productos
+</span>
+
+</button>
+
+</nav>
+
+<!-- FOOTER -->
+
+<div class="sidebar-footer">
+
+<div class="online-dot"></div>
+
+<span>
+Sistema Online
+</span>
+
+</div>
+
+</aside>
+
+<!-- ====================================== -->
+<!-- MAIN -->
+<!-- ====================================== -->
+
+<main class="main">
+
+<!-- ====================================== -->
+<!-- TOPBAR -->
+<!-- ====================================== -->
+
+<header class="topbar">
+
+<div>
+
+<h1 class="main-title">
+Dashboard Premium
+</h1>
+
+<p class="subtitle">
+Panel administrativo premium Calle Tuning
+</p>
+
+</div>
+
+<div class="topbar-actions">
+
+<div class="search-box">
+
+<i class="fas fa-search"></i>
+
+<input
+type="text"
+placeholder="Buscar...">
+
+</div>
+
+<button
+class="new-btn"
+id="openModalBtn">
+
++ Nuevo Trabajo
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ====================================== -->
+<!-- DASHBOARD -->
+<!-- ====================================== -->
+
+<section id="dashboardSection">
+
+<!-- CHARTS -->
+
+<section class="charts-grid">
+
+<div class="chart-card large-card">
+
+<div class="card-top">
+
+<h2>
+Ventas Analytics
+</h2>
+
+<div class="badge">
++18%
+</div>
+
+</div>
+
+<div class="chart-container">
+
+<canvas id="ventasChart"></canvas>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right-cards">
+
+<div class="mini-card">
+
+<h3>
+TikTok Reach
+</h3>
+
+<div class="mini-number">
+1.2M
+</div>
+
+<p>
++25% este mes
+</p>
+
+</div>
+
+<div class="mini-card">
+
+<h3>
+Instagram
+</h3>
+
+<div class="mini-number">
+84K
+</div>
+
+<p>
+Engagement alto
+</p>
+
+</div>
+
+<div class="mini-card donut-card">
+
+<h3>
+Conversión
+</h3>
+
+<div class="small-chart">
+
+<canvas id="conversionChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-grid">
+
+<div class="stat-card">
+
+<i class="fas fa-users"></i>
+
+<h3>
+Clientes
+</h3>
+
+<p>
+1250
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fas fa-eye"></i>
+
+<h3>
+Impresiones
+</h3>
+
+<p>
+154K
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fas fa-motorcycle"></i>
+
+<h3>
+Trabajos
+</h3>
+
+<p id="trabajosTotal">
+0
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fas fa-dollar-sign"></i>
+
+<h3>
+Ventas
+</h3>
+
+<p>
+18K
+</p>
+
+</div>
+
+</section>
+
+<!-- TABLA -->
+
+<section class="table-section">
+
+<div class="table-header">
+
+<h2>
+Trabajos Recientes
+</h2>
+
+<button
+class="new-btn small-btn"
+id="openModalBtn2">
+
+Agregar
+
+</button>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Cliente</th>
+<th>Trabajo</th>
+<th>Estado</th>
+<th>Fecha</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaTrabajos">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</section>
+
+<!-- ====================================== -->
+<!-- CALENDARIO -->
+<!-- ====================================== -->
+
+<section
+id="calendarioSection"
+class="hidden-section">
+
+<div class="calendar-box">
+
+<!-- HEADER -->
+
+<div class="calendar-header">
+
+<div class="calendar-top">
+
+<button
+class="month-btn"
+id="prevMonth">
+
+<i class="fas fa-chevron-left"></i>
+
+</button>
+
+<h1 id="calendarTitle">
+Junio 2026
+</h1>
+
+<button
+class="month-btn"
+id="nextMonth">
+
+<i class="fas fa-chevron-right"></i>
+
+</button>
+
+</div>
+
+<button
+class="new-btn small-btn"
+id="agregarEventoBtn">
+
++ Evento
+
+</button>
+
+</div>
+
+<!-- DAYS -->
+
+<div class="calendar-days">
+
+<div>Lun</div>
+<div>Mar</div>
+<div>Mié</div>
+<div>Jue</div>
+<div>Vie</div>
+<div>Sáb</div>
+<div>Dom</div>
+
+</div>
+
+<!-- GRID -->
+
+<div
+class="calendar-grid"
+id="calendarGrid">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- MARKETING -->
+<!-- ====================================== -->
+
+<section
+id="marketingSection"
+class="hidden-section">
+
+<div class="marketing-grid">
+
+<div class="marketing-card">
+
+<div class="marketing-icon">
+
+<i class="fab fa-tiktok"></i>
+
+</div>
+
+<h2>
+TikTok
+</h2>
+
+<div class="marketing-number">
+1.2M
+</div>
+
+<p>
+Visualizaciones
+</p>
+
+</div>
+
+<div class="marketing-card">
+
+<div class="marketing-icon">
+
+<i class="fab fa-instagram"></i>
+
+</div>
+
+<h2>
+Instagram
+</h2>
+
+<div class="marketing-number">
+84K
+</div>
+
+<p>
+Alcance mensual
+</p>
+
+</div>
+
+<div class="marketing-card">
+
+<div class="marketing-icon">
+
+<i class="fab fa-facebook"></i>
+
+</div>
+
+<h2>
+Facebook
+</h2>
+
+<div class="marketing-number">
+15K
+</div>
+
+<p>
+Interacciones
+</p>
+
+</div>
+
+<div class="marketing-card">
+
+<div class="marketing-icon">
+
+<i class="fas fa-chart-line"></i>
+
+</div>
+
+<h2>
+Conversión
+</h2>
+
+<div class="marketing-number">
+92%
+</div>
+
+<p>
+Campañas activas
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- PRODUCTOS -->
+<!-- ====================================== -->
+
+<section
+id="productosSection"
+class="hidden-section">
+
+<div class="products-grid">
+
+<div class="product-card">
+
+<div class="product-icon">
+
+<i class="fas fa-helmet-safety"></i>
+
+</div>
+
+<h2>
+Casco LS2
+</h2>
+
+<p>
+Stock: 12
+</p>
+
+<h3>
+S/ 450
+</h3>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-icon">
+
+<i class="fas fa-fill-drip"></i>
+
+</div>
+
+<h2>
+Vinil Tornasol
+</h2>
+
+<p>
+Stock: 30
+</p>
+
+<h3>
+S/ 120
+</h3>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-icon">
+
+<i class="fas fa-image"></i>
+
+</div>
+
+<h2>
+Gigantografía
+</h2>
+
+<p>
+Disponible
+</p>
+
+<h3>
+S/ 80
+</h3>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-icon">
+
+<i class="fas fa-tags"></i>
+
+</div>
+
+<h2>
+Sticker Racing
+</h2>
+
+<p>
+Stock: 55
+</p>
+
+<h3>
+S/ 25
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- ====================================== -->
+<!-- MODAL -->
+<!-- ====================================== -->
+
+<div
+class="modal-overlay"
+id="modalOverlay">
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h2>
+Nuevo Trabajo
+</h2>
+
+<button id="closeModal">
+✖
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<input
+type="text"
+id="clienteInput"
+placeholder="Cliente">
+
+<input
+type="text"
+id="trabajoInput"
+placeholder="Trabajo">
+
+<input
+type="date"
+id="fechaInput">
+
+<select id="estadoInput">
+
+<option>Pendiente</option>
+<option>En proceso</option>
+<option>Terminado</option>
+
+</select>
+
+<button
+id="guardarTrabajo"
+class="save-btn">
+
+Guardar Trabajo
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- TOAST -->
+<!-- ====================================== -->
+
+<div
+class="toast"
+id="toast">
+
+Guardado correctamente
+
+</div>
+
+<!-- ====================================== -->
+<!-- CHART JS -->
+<!-- ====================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ====================================== -->
+<!-- APP JS -->
+<!-- ====================================== -->
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
